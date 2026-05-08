@@ -14,8 +14,10 @@ import com.stockmentor.dto.ChartDataResponse;
 import com.stockmentor.dto.StockIndicatorResponse;
 import com.stockmentor.dto.StockInfoResponse;
 import com.stockmentor.dto.StockSearchResponse;
+import com.stockmentor.entity.StockMaster;
 import com.stockmentor.exception.BusinessException;
 import com.stockmentor.exception.ErrorCode;
+import com.stockmentor.repository.StockMasterRepository;
 import com.stockmentor.util.StockIndicatorCalculator;
 
 import lombok.RequiredArgsConstructor;
@@ -29,26 +31,32 @@ public class StockServiceImpl implements StockService{
 
     private final StockDataProvider stockDataProvider;
     private final StockSearchProvider stockSearchProvider;
+    private final StockMasterRepository stockMasterRepository;
 
     @Override
     public List<StockSearchResponse> searchStock(String keyword) {
-    log.info("Ï¢ÖÎ™© Í≤ÄÏÉâ ÏöîÏ≤≠ - keyword: {}", keyword);
+    log.info("¡æ∏Ò ∞Àªˆ ø‰√ª - keyword: {}", keyword);
     return stockSearchProvider.search(keyword);
 }
 
     @Override
     public StockInfoResponse getStockInfo(String stockCode) {
-        log.info("Ï¢ÖÎ™© Ï†ïÎ≥¥ Ï°∞Ìöå ÏöîÏ≤≠ - stockCode: {}", stockCode);
+        log.info("¡æ∏Ò ¡§∫∏ ¡∂»∏ ø‰√ª - stockCode: {}", stockCode);
+        
+        StockMaster stockMaster = stockMasterRepository.findById(stockCode)
+            .orElseThrow(() -> new BusinessException(ErrorCode.STOCK_NOT_FOUND));
+
         Map<String, Object> response = stockDataProvider.fetchStockInfo(stockCode);
 
         Map<String, Object> output = (Map<String, Object>) response.get("output");
         if (output == null) {
             throw new BusinessException(ErrorCode.STOCK_NOT_FOUND);
         }
-
+        log.info("KIS output keys: {}", output.keySet());
+        log.info("hts_kor_isnm: {}", output.get("hts_kor_isnm"));
         return StockInfoResponse.of(
                 stockCode,
-                (String) output.get("hts_kor_isnm"),
+                stockMaster.getStockName(),
                 (String) output.get("stck_prpr"),
                 (String) output.get("prdy_vrss"),
                 (String) output.get("prdy_ctrt"),
@@ -62,7 +70,7 @@ public class StockServiceImpl implements StockService{
 
     @Override
     public List<ChartDataResponse> getChartData(String stockCode, String periodCode) {
-        log.info("Ï∞®Ìä∏ Îç∞Ïù¥ÌÑ∞ Ï°∞Ìöå ÏöîÏ≤≠ - stockCode: {}, periodCode: {}", stockCode, periodCode);
+        log.info("¬˜∆Æ µ•¿Ã≈Õ ¡∂»∏ ø‰√ª - stockCode: {}, periodCode: {}", stockCode, periodCode);
 
         String endDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
         String startDate = switch (periodCode) {
@@ -93,7 +101,7 @@ public class StockServiceImpl implements StockService{
 
     @Override
     public StockIndicatorResponse getIndicators(String stockCode) {
-        log.info("Í∏∞Ïà†Ï†Å ÏßÄÌëú Ï°∞Ìöå ÏöîÏ≤≠ - stockCode: {}", stockCode);
+        log.info("±‚º˙¿˚ ¡ˆ«• ¡∂»∏ ø‰√ª - stockCode: {}", stockCode);
 
         String endDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
         String startDate = LocalDate.now().minusYears(1).format(DateTimeFormatter.ofPattern("yyyyMMdd"));
