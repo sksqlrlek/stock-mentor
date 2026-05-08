@@ -1,5 +1,6 @@
 package com.stockmentor.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -39,6 +40,12 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(name = "RISK_TYPE", length = 20)
     private RiskType riskType;
+
+    @Column(name = "AI_ANALYSIS_COUNT", nullable = false)
+    private int aiAnalysisCount;
+
+    @Column(name = "AI_ANALYSIS_DATE")
+    private LocalDate aiAnalysisDate;
 
     @Column(name = "INTEREST_SECTOR", length = 100)
     private String interestSector;
@@ -90,5 +97,23 @@ public class User {
 
     public enum RiskType {
         AGGRESSIVE, NEUTRAL, CONSERVATIVE
+    }
+
+    // 날짜 확인 후 리셋
+    public boolean canAnalyze() {
+        if (aiAnalysisDate == null || !aiAnalysisDate.equals(LocalDate.now())) {
+            return true;
+        }
+        return aiAnalysisCount < 3;
+    }
+
+    // 분석 횟수 추가
+    public void incrementAnalysisCount() {
+        if (aiAnalysisDate == null || !aiAnalysisDate.equals(LocalDate.now())) {
+            this.aiAnalysisCount = 1;
+            this.aiAnalysisDate = LocalDate.now();
+        } else {
+            this.aiAnalysisCount++;
+        }
     }
 }
