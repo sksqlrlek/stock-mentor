@@ -79,7 +79,7 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- DB 관리 -->
+		<!-- DB 愿�由� -->
 		<dependency>
 			<groupId>org.flywaydb</groupId>
 			<artifactId>flyway-core</artifactId>
@@ -89,13 +89,13 @@
 			<artifactId>flyway-database-oracle</artifactId>
 		</dependency>
 		
-		<!-- HTTP 통신 -->
+		<!-- HTTP �넻�떊 -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webflux</artifactId>
 		</dependency>
 
-		<!-- 테스트 -->
+		<!-- �뀒�뒪�듃 -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
