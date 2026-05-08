@@ -25,6 +25,10 @@ public enum ErrorCode {
     // Stock 관련
     STOCK_NOT_FOUND(HttpStatus.NOT_FOUND, "STOCK_NOT_FOUND", "존재하지 않는 종목입니다."),
 
+    // AI 관련
+    CLAUDE_API_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "CLAUDE_API_ERROR", "AI 분석 요청에 실패했습니다."),
+    AI_ANALYSIS_LIMIT_EXCEEDED(HttpStatus.TOO_MANY_REQUESTS, "AI_ANALYSIS_LIMIT_EXCEEDED", "오늘의 AI 분석 횟수(3회)를 초과했습니다."),
+
     // 기타
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_SERVER_ERROR", "서버 오류가 발생했습니다.");
 
