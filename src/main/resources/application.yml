@@ -19,8 +19,8 @@ spring:
 app:
   oauth2:
     redirect-uri:
-      success: http://localhost:3000/oauth2/callback
-      failure: http://localhost:3000/login
+      success: http://localhost:5173/oauth2/callback
+      failure: http://localhost:5173/login
 server:
   port: 8080
 logging:
